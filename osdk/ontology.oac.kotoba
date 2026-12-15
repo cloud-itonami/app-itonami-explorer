@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-explorer
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiexplorer.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-explorer")
+  (:iri-base "https://itonami.cloud/ns/itonami-explorer#")
+
+  (class :itonami-explorer/DatomLog
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/logLabel :itonami-explorer/transactionCount :itonami-explorer/rawSizeBytes :itonami-explorer/importedAt :itonami-explorer/isVerified])
+    (:invariant "Every transaction CID must equal the hash of its datoms concatenated with the previous CID; any mismatch invalidates all subsequent transact")
+    (:meaning "Invariant enforcer"))
+
+  (class :itonami-explorer/DatomTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/cid :itonami-explorer/previousCid :itonami-explorer/datomCount :itonami-explorer/sequenceIndex :itonami-explorer/isTampered])
+    (:invariant "An entity is the union of all Datoms sharing the same subjectEid, with retracted facts (added=false) excluded from the current view.")
+    (:meaning "Aggregation rule"))
+
+  (class :itonami-explorer/Datom
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/subjectEid :itonami-explorer/attributeAid :itonami-explorer/valueVid :itonami-explorer/txIndex :itonami-explorer/added])
+    (:invariant "All records are stored exclusively in localStorage under key itonami.explorer.v1; no external network communication is permitted.")
+    (:meaning "Storage boundary"))
+
+  (class :itonami-explorer/ExplorerEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/displayName :itonami-explorer/attributeCount :itonami-explorer/lastModifiedTx :itonami-explorer/hasRetraction])
+    (:invariant "Each DatomTransaction references exactly one predecessor via previousCid, forming a linear append-only chain with no branching.")
+    (:meaning "Structural constraint"))
+
+  (class :itonami-explorer/AttributeQuery
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/queryLabel :itonami-explorer/attributeFilter :itonami-explorer/valueFilter :itonami-explorer/resultCount :itonami-explorer/executedAt])
+    (:invariant "Attribute queries operate within a single DatomLog scope and cannot span multiple logs or external data sources.")
+    (:meaning "Query constraint"))
+
+  (class :itonami-explorer/ChainVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/logEntityId :itonami-explorer/verifiedCount :itonami-explorer/failedCount :itonami-explorer/firstFailureIndex :itonami-explorer/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Result of a full CID recomputation pass over a Datom log to detect tampering."))
+
+  (relation :itonami-explorer/containsTransaction
+    (:from :itonami-explorer/DatomLog)
+    (:to :itonami-explorer/DatomTransaction)
+    (:foreign-key :itonami-explorer/entityId))
+
+  (relation :itonami-explorer/holdsDatom
+    (:from :itonami-explorer/DatomTransaction)
+    (:to :itonami-explorer/Datom)
+    (:foreign-key :itonami-explorer/entityId))
+
+  (relation :itonami-explorer/resolvesToEntity
+    (:from :itonami-explorer/Datom)
+    (:to :itonami-explorer/ExplorerEntity)
+    (:foreign-key :itonami-explorer/entityId))
+
+  (relation :itonami-explorer/queriesLog
+    (:from :itonami-explorer/AttributeQuery)
+    (:to :itonami-explorer/DatomLog)
+    (:foreign-key :itonami-explorer/entityId))
+
+  (relation :itonami-explorer/verifiesLog
+    (:from :itonami-explorer/ChainVerification)
+    (:to :itonami-explorer/DatomLog)
+    (:foreign-key :itonami-explorer/entityId))
+
+  (action :itonami-explorer/import-log
+    (:target :itonami-explorer/DatomLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1."))
+
+  (action :itonami-explorer/verify-chain
+    (:target :itonami-explorer/ChainVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward."))
+
+  (action :itonami-explorer/browse-entity
+    (:target :itonami-explorer/ExplorerEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reconstruct and display all EAVT facts for a given entity from the verified log."))
+
+  (action :itonami-explorer/query-by-attribute
+    (:target :itonami-explorer/AttributeQuery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities."))
+
+  (action :itonami-explorer/list-logs
+    (:target :itonami-explorer/DatomLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enumerate all Datom logs currently stored in local storage for the explorer."))
+
+)

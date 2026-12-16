@@ -18,16 +18,18 @@ import type {
 
 export namespace DatomTransaction {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cid'
+    | 'committedAt'
     | 'createdAt'
     | 'datomCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTampered'
+    | 'ontologyVerificationState'
     | 'previousCid'
-    | 'sequenceIndex'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,9 +42,21 @@ export namespace DatomTransaction {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Cid'
      */
     readonly cid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommittedAt'
+     */
+    readonly committedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +96,9 @@ export namespace DatomTransaction {
     /**
      *   property status: active
      *
-     *   display name: 'IsTampered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTampered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +108,9 @@ export namespace DatomTransaction {
     /**
      *   property status: active
      *
-     *   display name: 'SequenceIndex'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sequenceIndex: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface DatomTransaction extends $ObjectTypeDefinition {
     strictProps: DatomTransaction.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomTransaction';
-    description: 'A single transaction within a Datom log, containing a set of Datoms and a content-addressed CID.';
+    description: 'A single transaction within a Datom log, identified by its content-addressed CID.';
     displayName: 'Datom Transaction';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface DatomTransaction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       datoms: $ObjectMetadata.Link<Datom, true>;
@@ -164,9 +178,21 @@ export interface DatomTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Cid'
        */
       cid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommittedAt'
+       */
+      committedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +232,9 @@ export interface DatomTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTampered'
+       *   display name: 'OntologyVerificationState'
        */
-      isTampered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +244,9 @@ export interface DatomTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SequenceIndex'
+       *   display name: 'RepositoryAnchorId'
        */
-      sequenceIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

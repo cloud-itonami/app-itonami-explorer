@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Datom } from './Datom.js';
+import type { AttributeQuery } from './AttributeQuery.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +19,22 @@ import type {
 export namespace ExplorerEntity {
   export type PropertyKeys =
     | 'attributeCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
+    | 'entityLabel'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasRetraction'
-    | 'lastModifiedTx'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly sourceDatom: $SingleLinkAccessor<Datom>;
+    readonly sourceQuery: $SingleLinkAccessor<AttributeQuery>;
   }
 
   export interface Props {
@@ -43,15 +47,15 @@ export namespace ExplorerEntity {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'CreatedAt'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +71,12 @@ export namespace ExplorerEntity {
     /**
      *   property status: active
      *
+     *   display name: 'EntityLabel'
+     */
+    readonly entityLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,15 +89,21 @@ export namespace ExplorerEntity {
     /**
      *   property status: active
      *
-     *   display name: 'HasRetraction'
+     *   display name: 'LastModifiedAt'
      */
-    readonly hasRetraction: $PropType['boolean'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedTx'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedTx: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +146,7 @@ export interface ExplorerEntity extends $ObjectTypeDefinition {
     strictProps: ExplorerEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExplorerEntity';
-    description: 'An entity reconstructed from EAVT Datoms, browsable in the Explorer UI.';
+    description: 'An entity reconstructed from the Datom log, viewable in EAVT form.';
     displayName: 'Explorer Entity';
     icon: {
       type: 'blueprint';
@@ -139,13 +155,14 @@ export interface ExplorerEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceDatom: $ObjectMetadata.Link<Datom, false>;
+      sourceQuery: $ObjectMetadata.Link<AttributeQuery, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +177,15 @@ export interface ExplorerEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'CreatedAt'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,6 +201,12 @@ export interface ExplorerEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityLabel'
+       */
+      entityLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +219,21 @@ export interface ExplorerEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasRetraction'
+       *   display name: 'LastModifiedAt'
        */
-      hasRetraction: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedTx'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedTx: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

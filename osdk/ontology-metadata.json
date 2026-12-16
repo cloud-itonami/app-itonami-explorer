@@ -2,7 +2,7 @@
   "actionTypes": {
     "browse-entity": {
       "apiName": "browse-entity",
-      "description": "Reconstruct and display all EAVT facts for a given entity from the verified log.",
+      "description": "Retrieve and display all EAVT attributes for a specific entity from the Datom store.",
       "displayName": "Browse Entity",
       "operations": [
         {
@@ -20,21 +20,21 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -53,6 +53,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityLabel",
           "required": true,
           "typeClasses": []
         },
@@ -118,22 +127,31 @@
             }
           }
         },
-        "hasRetraction": {
+        "lastModifiedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "HasRetraction",
+          "displayName": "LastModifiedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedTx": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastModifiedTx",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -158,10 +176,10 @@
       "rid": "ri.action.browse-entity",
       "status": "ACTIVE"
     },
-    "import-log": {
-      "apiName": "import-log",
-      "description": "Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1.",
-      "displayName": "Import Log",
+    "import-datom-log": {
+      "apiName": "import-datom-log",
+      "description": "Import a new Datom log from pasted EDN text (one transaction per line, max 2 million characters).",
+      "displayName": "Import Datom Log",
       "operations": [
         {
           "objectTypeApiName": "DatomLog",
@@ -169,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -264,15 +291,15 @@
           },
           "description": "",
           "displayName": "ImportedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "isVerified": {
+        "isValidated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsValidated",
           "required": false,
           "typeClasses": []
         },
@@ -285,13 +312,22 @@
           "required": true,
           "typeClasses": []
         },
-        "rawSizeBytes": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RawSizeBytes",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "transactionCount": {
@@ -322,12 +358,12 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.import-log",
+      "rid": "ri.action.import-datom-log",
       "status": "ACTIVE"
     },
     "list-logs": {
       "apiName": "list-logs",
-      "description": "Enumerate all Datom logs currently stored in local storage for the explorer.",
+      "description": "List all imported Datom log collections with metadata and validation status.",
       "displayName": "List Logs",
       "operations": [
         {
@@ -336,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -431,15 +476,15 @@
           },
           "description": "",
           "displayName": "ImportedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "isVerified": {
+        "isValidated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsValidated",
           "required": false,
           "typeClasses": []
         },
@@ -452,13 +497,22 @@
           "required": true,
           "typeClasses": []
         },
-        "rawSizeBytes": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RawSizeBytes",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "transactionCount": {
@@ -494,7 +548,7 @@
     },
     "query-by-attribute": {
       "apiName": "query-by-attribute",
-      "description": "Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities.",
+      "description": "Search the Datom store for entities matching a given attribute keyword and optional value.",
       "displayName": "Query by Attribute",
       "operations": [
         {
@@ -503,13 +557,13 @@
         }
       ],
       "parameters": {
-        "attributeFilter": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttributeFilter",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,13 +664,40 @@
             }
           }
         },
-        "queryLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QueryLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "queryAttribute": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QueryAttribute",
           "required": true,
+          "typeClasses": []
+        },
+        "queryValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QueryValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "resultCount": {
@@ -625,7 +706,7 @@
           },
           "description": "",
           "displayName": "ResultCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -645,15 +726,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "valueFilter": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValueFilter",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.query-by-attribute",
@@ -661,7 +733,7 @@
     },
     "verify-chain": {
       "apiName": "verify-chain",
-      "description": "Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward.",
+      "description": "Recompute all CIDs in a Datom log and verify chain integrity from genesis to head.",
       "displayName": "Verify Chain",
       "operations": [
         {
@@ -670,12 +742,21 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkedCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CheckedCount",
           "required": false,
           "typeClasses": []
         },
@@ -733,24 +814,6 @@
             }
           }
         },
-        "failedCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FailedCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "firstFailureIndex": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FirstFailureIndex",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -786,12 +849,39 @@
             }
           }
         },
-        "logEntityId": {
+        "isChainValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsChainValid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LogEntityId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tamperedFromIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TamperedFromIndex",
           "required": true,
           "typeClasses": []
         },
@@ -813,12 +903,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verifiedCount": {
+        "verifiedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerifiedCount",
+          "displayName": "VerifiedAt",
           "required": true,
           "typeClasses": []
         }
@@ -829,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-explorer under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AttributeQuery": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1030,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "logs",
+          "apiName": "matchedEntities",
           "cardinality": "MANY",
-          "displayName": "logs",
-          "linkTypeRid": "ri.AttributeQuery.queries-log.DatomLog",
-          "objectTypeApiName": "DatomLog",
+          "displayName": "matchedEntities",
+          "linkTypeRid": "ri.AttributeQuery.query-targets-entity.ExplorerEntity",
+          "objectTypeApiName": "ExplorerEntity",
           "status": "ACTIVE"
         }
       ],
@@ -960,7 +1042,7 @@
         "aliases": [],
         "apiName": "AttributeQuery",
         "datasources": [],
-        "description": "A saved or ad-hoc query over Datoms filtered by attribute (and optionally value).",
+        "description": "A saved attribute-based query against the Datom store, returning matching entities.",
         "displayName": "Attribute Query",
         "icon": {
           "color": "#2D72D2",
@@ -970,12 +1052,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attributeFilter": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttributeFilter",
-            "rid": "ri.AttributeQuery.attributeFilter",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttributeQuery.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1054,12 +1136,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "queryLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "QueryLabel",
-            "rid": "ri.AttributeQuery.queryLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttributeQuery.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "queryAttribute": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QueryAttribute",
+            "rid": "ri.AttributeQuery.queryAttribute",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "queryValue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QueryValue",
+            "rid": "ri.AttributeQuery.queryValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttributeQuery.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1101,18 +1219,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "valueFilter": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValueFilter",
-            "rid": "ri.AttributeQuery.valueFilter",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AttributeQuery",
@@ -1124,7 +1230,7 @@
     "ChainVerification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,10 +1239,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "logs",
-          "cardinality": "MANY",
-          "displayName": "logs",
-          "linkTypeRid": "ri.ChainVerification.verifies-log.DatomLog",
+          "apiName": "parentLog",
+          "cardinality": "ONE",
+          "displayName": "parentLog",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DatomLog.log-has-verification.ChainVerification",
           "objectTypeApiName": "DatomLog",
           "status": "ACTIVE"
         }
@@ -1145,7 +1252,7 @@
         "aliases": [],
         "apiName": "ChainVerification",
         "datasources": [],
-        "description": "Result of a full CID recomputation pass over a Datom log to detect tampering.",
+        "description": "Result of recomputing all CIDs in a Datom log and checking chain integrity.",
         "displayName": "Chain Verification",
         "icon": {
           "color": "#2D72D2",
@@ -1155,12 +1262,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.ChainVerification.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainVerification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkedCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CheckedCount",
+            "rid": "ri.ChainVerification.checkedCount",
             "status": {
               "type": "active"
             },
@@ -1215,30 +1334,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "failedCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FailedCount",
-            "rid": "ri.ChainVerification.failedCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "firstFailureIndex": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FirstFailureIndex",
-            "rid": "ri.ChainVerification.firstFailureIndex",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1251,12 +1346,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "logEntityId": {
+          "isChainValid": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsChainValid",
+            "rid": "ri.ChainVerification.isChainValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LogEntityId",
-            "rid": "ri.ChainVerification.logEntityId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainVerification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainVerification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tamperedFromIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TamperedFromIndex",
+            "rid": "ri.ChainVerification.tamperedFromIndex",
             "status": {
               "type": "active"
             },
@@ -1287,12 +1418,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifiedCount": {
+          "verifiedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "VerifiedCount",
-            "rid": "ri.ChainVerification.verifiedCount",
+            "displayName": "VerifiedAt",
+            "rid": "ri.ChainVerification.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1440,7 @@
     "Datom": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1322,7 +1453,7 @@
           "cardinality": "ONE",
           "displayName": "parentTransaction",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DatomTransaction.holds-datom.Datom",
+          "linkTypeRid": "ri.DatomTransaction.transaction-contains-datom.Datom",
           "objectTypeApiName": "DatomTransaction",
           "status": "ACTIVE"
         },
@@ -1330,7 +1461,7 @@
           "apiName": "entities",
           "cardinality": "MANY",
           "displayName": "entities",
-          "linkTypeRid": "ri.Datom.resolves-to-entity.ExplorerEntity",
+          "linkTypeRid": "ri.Datom.datom-refers-to-entity.ExplorerEntity",
           "objectTypeApiName": "ExplorerEntity",
           "status": "ACTIVE"
         }
@@ -1339,7 +1470,7 @@
         "aliases": [],
         "apiName": "Datom",
         "datasources": [],
-        "description": "An individual EAVT fact (Entity-Attribute-Value-Timestamp) within a transaction.",
+        "description": "A single EAVT fact (entity, attribute, value, transaction) within the Datom store.",
         "displayName": "Datom",
         "icon": {
           "color": "#2D72D2",
@@ -1349,24 +1480,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "added": {
+          "attribute": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Added",
-            "rid": "ri.Datom.added",
+            "displayName": "Attribute",
+            "rid": "ri.Datom.attribute",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attributeAid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttributeAid",
-            "rid": "ri.Datom.attributeAid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Datom.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1409,6 +1540,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityRef",
+            "rid": "ri.Datom.entityRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1433,24 +1576,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectEid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectEid",
-            "rid": "ri.Datom.subjectEid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Datom.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "txIndex": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Datom.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transactionIndex": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TxIndex",
-            "rid": "ri.Datom.txIndex",
+            "displayName": "TransactionIndex",
+            "rid": "ri.Datom.transactionIndex",
             "status": {
               "type": "active"
             },
@@ -1481,12 +1636,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "valueVid": {
+          "value": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ValueVid",
-            "rid": "ri.Datom.valueVid",
+            "displayName": "Value",
+            "rid": "ri.Datom.value",
             "status": {
               "type": "active"
             },
@@ -1503,7 +1658,7 @@
     "DatomLog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1515,26 +1670,34 @@
           "apiName": "transactions",
           "cardinality": "MANY",
           "displayName": "transactions",
-          "linkTypeRid": "ri.DatomLog.contains-transaction.DatomTransaction",
+          "linkTypeRid": "ri.DatomLog.log-contains-transaction.DatomTransaction",
           "objectTypeApiName": "DatomTransaction",
           "status": "ACTIVE"
         },
         {
-          "apiName": "queriedLog",
-          "cardinality": "ONE",
-          "displayName": "queriedLog",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AttributeQuery.queries-log.DatomLog",
-          "objectTypeApiName": "AttributeQuery",
+          "apiName": "verifications",
+          "cardinality": "MANY",
+          "displayName": "verifications",
+          "linkTypeRid": "ri.DatomLog.log-has-verification.ChainVerification",
+          "objectTypeApiName": "ChainVerification",
           "status": "ACTIVE"
         },
         {
-          "apiName": "verifiedBy",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "verifiedBy",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChainVerification.verifies-log.DatomLog",
-          "objectTypeApiName": "ChainVerification",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-explorer-to-repository-anchor.DatomLog",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-explorer-to-canonical-parent.DatomLog",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1542,7 +1705,7 @@
         "aliases": [],
         "apiName": "DatomLog",
         "datasources": [],
-        "description": "A content-addressed append-only commit chain of Datom transactions imported from EDN lines into local storage.",
+        "description": "An imported append-only Datom log collection (one EDN transaction per line) stored locally in the explorer.",
         "displayName": "Datom Log",
         "icon": {
           "color": "#2D72D2",
@@ -1552,6 +1715,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomLog.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1624,12 +1799,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isValidated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.DatomLog.isVerified",
+            "displayName": "IsValidated",
+            "rid": "ri.DatomLog.isValidated",
             "status": {
               "type": "active"
             },
@@ -1648,12 +1823,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rawSizeBytes": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RawSizeBytes",
-            "rid": "ri.DatomLog.rawSizeBytes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomLog.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomLog.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1706,7 +1893,7 @@
     "DatomTransaction": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1719,7 +1906,7 @@
           "cardinality": "ONE",
           "displayName": "parentLog",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DatomLog.contains-transaction.DatomTransaction",
+          "linkTypeRid": "ri.DatomLog.log-contains-transaction.DatomTransaction",
           "objectTypeApiName": "DatomLog",
           "status": "ACTIVE"
         },
@@ -1727,7 +1914,7 @@
           "apiName": "datoms",
           "cardinality": "MANY",
           "displayName": "datoms",
-          "linkTypeRid": "ri.DatomTransaction.holds-datom.Datom",
+          "linkTypeRid": "ri.DatomTransaction.transaction-contains-datom.Datom",
           "objectTypeApiName": "Datom",
           "status": "ACTIVE"
         }
@@ -1736,7 +1923,7 @@
         "aliases": [],
         "apiName": "DatomTransaction",
         "datasources": [],
-        "description": "A single transaction within a Datom log, containing a set of Datoms and a content-addressed CID.",
+        "description": "A single transaction within a Datom log, identified by its content-addressed CID.",
         "displayName": "Datom Transaction",
         "icon": {
           "color": "#2D72D2",
@@ -1746,12 +1933,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomTransaction.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Cid",
             "rid": "ri.DatomTransaction.cid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "committedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CommittedAt",
+            "rid": "ri.DatomTransaction.committedAt",
             "status": {
               "type": "active"
             },
@@ -1830,12 +2041,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTampered": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsTampered",
-            "rid": "ri.DatomTransaction.isTampered",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomTransaction.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1854,12 +2065,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sequenceIndex": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SequenceIndex",
-            "rid": "ri.DatomTransaction.sequenceIndex",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomTransaction.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1900,7 +2111,7 @@
     "ExplorerEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1913,8 +2124,17 @@
           "cardinality": "ONE",
           "displayName": "sourceDatom",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Datom.resolves-to-entity.ExplorerEntity",
+          "linkTypeRid": "ri.Datom.datom-refers-to-entity.ExplorerEntity",
           "objectTypeApiName": "Datom",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceQuery",
+          "cardinality": "ONE",
+          "displayName": "sourceQuery",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AttributeQuery.query-targets-entity.ExplorerEntity",
+          "objectTypeApiName": "AttributeQuery",
           "status": "ACTIVE"
         }
       ],
@@ -1922,7 +2142,7 @@
         "aliases": [],
         "apiName": "ExplorerEntity",
         "datasources": [],
-        "description": "An entity reconstructed from EAVT Datoms, browsable in the Explorer UI.",
+        "description": "An entity reconstructed from the Datom log, viewable in EAVT form.",
         "displayName": "Explorer Entity",
         "icon": {
           "color": "#2D72D2",
@@ -1944,24 +2164,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ExplorerEntity.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExplorerEntity.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayName": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DisplayName",
-            "rid": "ri.ExplorerEntity.displayName",
+            "displayName": "CreatedAt",
+            "rid": "ri.ExplorerEntity.createdAt",
             "status": {
               "type": "active"
             },
@@ -1992,6 +2212,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityLabel",
+            "rid": "ri.ExplorerEntity.entityLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2016,24 +2248,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasRetraction": {
+          "lastModifiedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "HasRetraction",
-            "rid": "ri.ExplorerEntity.hasRetraction",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.ExplorerEntity.lastModifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedTx": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "LastModifiedTx",
-            "rid": "ri.ExplorerEntity.lastModifiedTx",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExplorerEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExplorerEntity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2314,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiExplorerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiExplorerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-explorer-to-repository-anchor.DatomLog",
+          "objectTypeApiName": "DatomLog",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiExplorerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiExplorerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-explorer-to-canonical-parent.DatomLog",
+          "objectTypeApiName": "DatomLog",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiExplorer",
-    "description": "Ontology for the Itonami Explorer app: content-addressed Datom logs, chain verification, EAVT entity browsing, and attribute queries over locally-stored append-only commit chains.",
+    "description": "Domain ontology for the Itonami Explorer app, modeling content-addressed Datom logs, chain verification, entity browsing, and attribute queries over a local append-only commit chain.",
     "displayName": "Itonami Explorer Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-explorer-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

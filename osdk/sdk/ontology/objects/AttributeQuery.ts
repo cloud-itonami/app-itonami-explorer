@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DatomLog } from './DatomLog.js';
+import type { ExplorerEntity } from './ExplorerEntity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,32 @@ import type {
 
 export namespace AttributeQuery {
   export type PropertyKeys =
-    | 'attributeFilter'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'queryLabel'
+    | 'ontologyVerificationState'
+    | 'queryAttribute'
+    | 'queryValue'
+    | 'repositoryAnchorId'
     | 'resultCount'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'valueFilter';
+    | 'validationDigest';
 
   export interface Links {
-    readonly logs: DatomLog.ObjectSet;
+    readonly matchedEntities: ExplorerEntity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttributeFilter'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attributeFilter: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +82,27 @@ export namespace AttributeQuery {
     /**
      *   property status: active
      *
-     *   display name: 'QueryLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly queryLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QueryAttribute'
+     */
+    readonly queryAttribute: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QueryValue'
+     */
+    readonly queryValue: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace AttributeQuery {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValueFilter'
-     */
-    readonly valueFilter: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface AttributeQuery extends $ObjectTypeDefinition {
     strictProps: AttributeQuery.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AttributeQuery';
-    description: 'A saved or ad-hoc query over Datoms filtered by attribute (and optionally value).';
+    description: 'A saved attribute-based query against the Datom store, returning matching entities.';
     displayName: 'Attribute Query';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface AttributeQuery extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      logs: $ObjectMetadata.Link<DatomLog, true>;
+      matchedEntities: $ObjectMetadata.Link<ExplorerEntity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface AttributeQuery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttributeFilter'
+       *   display name: 'CanonicalTargetId'
        */
-      attributeFilter: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +217,27 @@ export interface AttributeQuery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QueryLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      queryLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QueryAttribute'
+       */
+      queryAttribute: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QueryValue'
+       */
+      queryValue: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface AttributeQuery extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValueFilter'
-       */
-      valueFilter: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AttributeQuery';
     status: 'ACTIVE';

@@ -17,17 +17,17 @@ export namespace browseEntity {
       nullable: false;
       type: 'integer';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -37,6 +37,12 @@ export namespace browseEntity {
     };
     entityId: {
       displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    entityLabel: {
+      displayName: 'EntityLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +59,23 @@ export namespace browseEntity {
       nullable: false;
       type: 'string';
     };
-    hasRetraction: {
-      displayName: 'HasRetraction';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastModifiedTx: {
-      displayName: 'LastModifiedTx';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +92,30 @@ export namespace browseEntity {
   };
 
   /**
-   * Reconstruct and display all EAVT facts for a given entity from the verified log.
+   * Retrieve and display all EAVT attributes for a specific entity from the Datom store.
    */
   export interface Params {
     readonly attributeCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly entityLabel: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasRetraction?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastModifiedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastModifiedTx: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace browseEntity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reconstruct and display all EAVT facts for a given entity from the verified log.
+     * Retrieve and display all EAVT attributes for a specific entity from the Datom store.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: browseEntity.Params,
@@ -124,28 +140,30 @@ export namespace browseEntity {
 }
 
 /**
- * Reconstruct and display all EAVT facts for a given entity from the verified log.
+ * Retrieve and display all EAVT attributes for a specific entity from the Datom store.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"integer">} attributeCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} entityLabel
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasRetraction]
- * @param {ActionParam.PrimitiveType<"integer">} lastModifiedTx
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastModifiedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface browseEntity extends ActionDefinition<browseEntity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'browseEntity';
-    description: 'Reconstruct and display all EAVT facts for a given entity from the verified log.';
+    description: 'Retrieve and display all EAVT attributes for a specific entity from the Datom store.';
     displayName: 'Browse Entity';
     modifiedEntities: {
       ExplorerEntity: {

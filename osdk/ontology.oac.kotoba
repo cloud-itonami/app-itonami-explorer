@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-explorer")
   (:iri-base "https://itonami.cloud/ns/itonami-explorer#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-explorer/DatomLog
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-explorer/entityId)
-    (:required [:itonami-explorer/entityId :itonami-explorer/logLabel :itonami-explorer/transactionCount :itonami-explorer/rawSizeBytes :itonami-explorer/importedAt :itonami-explorer/isVerified])
-    (:invariant "Every transaction CID must equal the hash of its datoms concatenated with the previous CID; any mismatch invalidates all subsequent transact")
-    (:meaning "Invariant enforcer"))
+    (:required [:itonami-explorer/entityId :itonami-explorer/logLabel :itonami-explorer/transactionCount :itonami-explorer/importedAt :itonami-explorer/isValidated])
+    (:invariant "A DatomLog must contain at least one DatomTransaction and all transactions must form a contiguous CID chain with no gaps.")
+    (:meaning "aggregate-root"))
 
   (class :itonami-explorer/DatomTransaction
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-explorer/entityId)
-    (:required [:itonami-explorer/entityId :itonami-explorer/cid :itonami-explorer/previousCid :itonami-explorer/datomCount :itonami-explorer/sequenceIndex :itonami-explorer/isTampered])
-    (:invariant "An entity is the union of all Datoms sharing the same subjectEid, with retracted facts (added=false) excluded from the current view.")
-    (:meaning "Aggregation rule"))
+    (:required [:itonami-explorer/entityId :itonami-explorer/cid :itonami-explorer/previousCid :itonami-explorer/datomCount :itonami-explorer/committedAt])
+    (:invariant "Every DatomTransaction.previousCid must match the CID of the immediately preceding transaction, or be null for the genesis transaction.")
+    (:meaning "domain-invariant"))
 
   (class :itonami-explorer/Datom
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-explorer/entityId)
-    (:required [:itonami-explorer/entityId :itonami-explorer/subjectEid :itonami-explorer/attributeAid :itonami-explorer/valueVid :itonami-explorer/txIndex :itonami-explorer/added])
-    (:invariant "All records are stored exclusively in localStorage under key itonami.explorer.v1; no external network communication is permitted.")
-    (:meaning "Storage boundary"))
+    (:required [:itonami-explorer/entityId :itonami-explorer/entityRef :itonami-explorer/attribute :itonami-explorer/value :itonami-explorer/transactionIndex])
+    (:invariant "A Datom must have exactly four components (entity, attribute, value, transaction) and the attribute must be a valid keyword.")
+    (:meaning "policy"))
 
   (class :itonami-explorer/ExplorerEntity
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-explorer/entityId)
-    (:required [:itonami-explorer/entityId :itonami-explorer/displayName :itonami-explorer/attributeCount :itonami-explorer/lastModifiedTx :itonami-explorer/hasRetraction])
-    (:invariant "Each DatomTransaction references exactly one predecessor via previousCid, forming a linear append-only chain with no branching.")
-    (:meaning "Structural constraint"))
-
-  (class :itonami-explorer/AttributeQuery
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-explorer/DomainGovernedArtifact])
-    (:primary-key :itonami-explorer/entityId)
-    (:required [:itonami-explorer/entityId :itonami-explorer/queryLabel :itonami-explorer/attributeFilter :itonami-explorer/valueFilter :itonami-explorer/resultCount :itonami-explorer/executedAt])
-    (:invariant "Attribute queries operate within a single DatomLog scope and cannot span multiple logs or external data sources.")
-    (:meaning "Query constraint"))
+    (:required [:itonami-explorer/entityId :itonami-explorer/entityLabel :itonami-explorer/attributeCount :itonami-explorer/lastModifiedAt])
+    (:invariant "All Datom data must be stored locally (localStorage key itonami.explorer.v1) with no external network egress permitted.")
+    (:meaning "governance-boundary"))
 
   (class :itonami-explorer/ChainVerification
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-explorer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-explorer/entityId)
-    (:required [:itonami-explorer/entityId :itonami-explorer/logEntityId :itonami-explorer/verifiedCount :itonami-explorer/failedCount :itonami-explorer/firstFailureIndex :itonami-explorer/completedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Result of a full CID recomputation pass over a Datom log to detect tampering."))
+    (:required [:itonami-explorer/entityId :itonami-explorer/verifiedAt :itonami-explorer/isChainValid :itonami-explorer/tamperedFromIndex :itonami-explorer/checkedCount])
+    (:invariant "A ChainVerification record is immutable once created; re-verification produces a new record rather than mutating the existing one.")
+    (:meaning "policy"))
 
-  (relation :itonami-explorer/containsTransaction
+  (class :itonami-explorer/AttributeQuery
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-explorer/entityId)
+    (:required [:itonami-explorer/entityId :itonami-explorer/queryAttribute :itonami-explorer/queryValue :itonami-explorer/resultCount :itonami-explorer/executedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A saved attribute-based query against the Datom store, returning matching entities."))
+
+  (relation :itonami-explorer/logContainsTransaction
     (:from :itonami-explorer/DatomLog)
     (:to :itonami-explorer/DatomTransaction)
     (:foreign-key :itonami-explorer/entityId))
 
-  (relation :itonami-explorer/holdsDatom
+  (relation :itonami-explorer/transactionContainsDatom
     (:from :itonami-explorer/DatomTransaction)
     (:to :itonami-explorer/Datom)
     (:foreign-key :itonami-explorer/entityId))
 
-  (relation :itonami-explorer/resolvesToEntity
+  (relation :itonami-explorer/datomRefersToEntity
     (:from :itonami-explorer/Datom)
     (:to :itonami-explorer/ExplorerEntity)
     (:foreign-key :itonami-explorer/entityId))
 
-  (relation :itonami-explorer/queriesLog
+  (relation :itonami-explorer/logHasVerification
+    (:from :itonami-explorer/DatomLog)
+    (:to :itonami-explorer/ChainVerification)
+    (:foreign-key :itonami-explorer/entityId))
+
+  (relation :itonami-explorer/queryTargetsEntity
     (:from :itonami-explorer/AttributeQuery)
-    (:to :itonami-explorer/DatomLog)
+    (:to :itonami-explorer/ExplorerEntity)
     (:foreign-key :itonami-explorer/entityId))
 
-  (relation :itonami-explorer/verifiesLog
-    (:from :itonami-explorer/ChainVerification)
-    (:to :itonami-explorer/DatomLog)
-    (:foreign-key :itonami-explorer/entityId))
+  (cross-relation :itonami-explorer/itonamiExplorerToRepositoryAnchor
+    (:from :itonami-explorer/DatomLog)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-explorer/repositoryAnchorId))
 
-  (action :itonami-explorer/import-log
+  (cross-relation :itonami-explorer/itonamiExplorerToCanonicalParent
+    (:from :itonami-explorer/DatomLog)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-explorer/canonicalTargetId))
+
+  (action :itonami-explorer/import-datom-log
     (:target :itonami-explorer/DatomLog)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1."))
+    (:meaning "Import a new Datom log from pasted EDN text (one transaction per line, max 2 million characters)."))
 
   (action :itonami-explorer/verify-chain
     (:target :itonami-explorer/ChainVerification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward."))
+    (:meaning "Recompute all CIDs in a Datom log and verify chain integrity from genesis to head."))
 
   (action :itonami-explorer/browse-entity
     (:target :itonami-explorer/ExplorerEntity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reconstruct and display all EAVT facts for a given entity from the verified log."))
+    (:meaning "Retrieve and display all EAVT attributes for a specific entity from the Datom store."))
 
   (action :itonami-explorer/query-by-attribute
     (:target :itonami-explorer/AttributeQuery)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities."))
+    (:meaning "Search the Datom store for entities matching a given attribute keyword and optional value."))
 
   (action :itonami-explorer/list-logs
     (:target :itonami-explorer/DatomLog)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enumerate all Datom logs currently stored in local storage for the explorer."))
+    (:meaning "List all imported Datom log collections with metadata and validation status."))
 
 )

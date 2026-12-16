@@ -18,18 +18,20 @@ import type {
 
 export namespace Datom {
   export type PropertyKeys =
-    | 'added'
-    | 'attributeAid'
+    | 'attribute'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entityRef'
     | 'executionMode'
     | 'governanceStatus'
-    | 'subjectEid'
-    | 'txIndex'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'transactionIndex'
     | 'updatedAt'
     | 'validationDigest'
-    | 'valueVid';
+    | 'value';
 
   export interface Links {
     readonly entities: ExplorerEntity.ObjectSet;
@@ -40,15 +42,15 @@ export namespace Datom {
     /**
      *   property status: active
      *
-     *   display name: 'Added'
+     *   display name: 'Attribute'
      */
-    readonly added: $PropType['boolean'] | undefined;
+    readonly attribute: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttributeAid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attributeAid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +72,12 @@ export namespace Datom {
     /**
      *   property status: active
      *
+     *   display name: 'EntityRef'
+     */
+    readonly entityRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,15 +90,21 @@ export namespace Datom {
     /**
      *   property status: active
      *
-     *   display name: 'SubjectEid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subjectEid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TxIndex'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly txIndex: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransactionIndex'
+     */
+    readonly transactionIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +120,9 @@ export namespace Datom {
     /**
      *   property status: active
      *
-     *   display name: 'ValueVid'
+     *   display name: 'Value'
      */
-    readonly valueVid: $PropType['string'] | undefined;
+    readonly value: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +153,7 @@ export interface Datom extends $ObjectTypeDefinition {
     strictProps: Datom.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Datom';
-    description: 'An individual EAVT fact (Entity-Attribute-Value-Timestamp) within a transaction.';
+    description: 'A single EAVT fact (entity, attribute, value, transaction) within the Datom store.';
     displayName: 'Datom';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface Datom extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       entities: $ObjectMetadata.Link<ExplorerEntity, true>;
@@ -164,15 +178,15 @@ export interface Datom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Added'
+       *   display name: 'Attribute'
        */
-      added: $PropertyDef<'boolean', 'nullable', 'single'>;
+      attribute: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttributeAid'
+       *   display name: 'CanonicalTargetId'
        */
-      attributeAid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +208,12 @@ export interface Datom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityRef'
+       */
+      entityRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,15 +226,21 @@ export interface Datom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubjectEid'
+       *   display name: 'OntologyVerificationState'
        */
-      subjectEid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TxIndex'
+       *   display name: 'RepositoryAnchorId'
        */
-      txIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransactionIndex'
+       */
+      transactionIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +256,9 @@ export interface Datom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValueVid'
+       *   display name: 'Value'
        */
-      valueVid: $PropertyDef<'string', 'nullable', 'single'>;
+      value: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Datom';
     status: 'ACTIVE';

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace queryByAttribute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attributeFilter: {
-      displayName: 'AttributeFilter';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,16 +53,34 @@ export namespace queryByAttribute {
       nullable: false;
       type: 'string';
     };
-    queryLabel: {
-      displayName: 'QueryLabel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    queryAttribute: {
+      displayName: 'QueryAttribute';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    queryValue: {
+      displayName: 'QueryValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     resultCount: {
       displayName: 'ResultCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     updatedAt: {
@@ -77,19 +95,13 @@ export namespace queryByAttribute {
       nullable: false;
       type: 'string';
     };
-    valueFilter: {
-      displayName: 'ValueFilter';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities.
+   * Search the Datom store for entities matching a given attribute keyword and optional value.
    */
   export interface Params {
-    readonly attributeFilter: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,21 +115,25 @@ export namespace queryByAttribute {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly queryLabel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resultCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly queryAttribute: ActionParam.PrimitiveType<'string'>;
+
+    readonly queryValue: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resultCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly valueFilter: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities.
+     * Search the Datom store for entities matching a given attribute keyword and optional value.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: queryByAttribute.Params,
@@ -132,29 +148,31 @@ export namespace queryByAttribute {
 }
 
 /**
- * Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities.
+ * Search the Datom store for entities matching a given attribute keyword and optional value.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attributeFilter
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} queryLabel
- * @param {ActionParam.PrimitiveType<"integer">} [resultCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} queryAttribute
+ * @param {ActionParam.PrimitiveType<"string">} queryValue
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} resultCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} valueFilter
  */
 export interface queryByAttribute extends ActionDefinition<queryByAttribute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'queryByAttribute';
-    description: 'Search Datoms by attribute keyword (e.g. :actor/status) with optional value filter, returning matching entities.';
+    description: 'Search the Datom store for entities matching a given attribute keyword and optional value.';
     displayName: 'Query by Attribute';
     modifiedEntities: {
       AttributeQuery: {

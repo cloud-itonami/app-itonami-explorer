@@ -17,30 +17,38 @@ import type {
 
 export namespace ChainVerification {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'checkedCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'failedCount'
-    | 'firstFailureIndex'
     | 'governanceStatus'
-    | 'logEntityId'
+    | 'isChainValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tamperedFromIndex'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedCount';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly logs: DatomLog.ObjectSet;
+    readonly parentLog: $SingleLinkAccessor<DatomLog>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckedCount'
+     */
+    readonly checkedCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +76,33 @@ export namespace ChainVerification {
     /**
      *   property status: active
      *
-     *   display name: 'FailedCount'
-     */
-    readonly failedCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FirstFailureIndex'
-     */
-    readonly firstFailureIndex: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogEntityId'
+     *   display name: 'IsChainValid'
      */
-    readonly logEntityId: $PropType['string'] | undefined;
+    readonly isChainValid: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TamperedFromIndex'
+     */
+    readonly tamperedFromIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +118,9 @@ export namespace ChainVerification {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedCount'
+     *   display name: 'VerifiedAt'
      */
-    readonly verifiedCount: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface ChainVerification extends $ObjectTypeDefinition {
     strictProps: ChainVerification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChainVerification';
-    description: 'Result of a full CID recomputation pass over a Datom log to detect tampering.';
+    description: 'Result of recomputing all CIDs in a Datom log and checking chain integrity.';
     displayName: 'Chain Verification';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface ChainVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      logs: $ObjectMetadata.Link<DatomLog, true>;
+      parentLog: $ObjectMetadata.Link<DatomLog, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,15 @@ export interface ChainVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckedCount'
+       */
+      checkedCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +211,33 @@ export interface ChainVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FailedCount'
-       */
-      failedCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FirstFailureIndex'
-       */
-      firstFailureIndex: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogEntityId'
+       *   display name: 'IsChainValid'
        */
-      logEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      isChainValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TamperedFromIndex'
+       */
+      tamperedFromIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +253,9 @@ export interface ChainVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedCount'
+       *   display name: 'VerifiedAt'
        */
-      verifiedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.ChainVerification';
     status: 'ACTIVE';

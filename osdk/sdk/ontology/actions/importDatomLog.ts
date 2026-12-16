@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace importLog {
+export namespace importDatomLog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,11 +50,11 @@ export namespace importLog {
     importedAt: {
       displayName: 'ImportedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    isValidated: {
+      displayName: 'IsValidated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -59,11 +65,17 @@ export namespace importLog {
       nullable: false;
       type: 'string';
     };
-    rawSizeBytes: {
-      displayName: 'RawSizeBytes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     transactionCount: {
       displayName: 'TransactionCount';
@@ -86,9 +98,11 @@ export namespace importLog {
   };
 
   /**
-   * Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1.
+   * Import a new Datom log from pasted EDN text (one transaction per line, max 2 million characters).
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +113,15 @@ export namespace importLog {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly importedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly importedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly logLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly rawSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly transactionCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,68 +133,70 @@ export namespace importLog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1.
+     * Import a new Datom log from pasted EDN text (one transaction per line, max 2 million characters).
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: importLog.Params,
+      args: importDatomLog.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<importLog.Params>,
+      args: ReadonlyArray<importDatomLog.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1.
+ * Import a new Datom log from pasted EDN text (one transaction per line, max 2 million characters).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [importedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} importedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
  * @param {ActionParam.PrimitiveType<"string">} logLabel
- * @param {ActionParam.PrimitiveType<"integer">} rawSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} transactionCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface importLog extends ActionDefinition<importLog.Signatures> {
+export interface importDatomLog extends ActionDefinition<importDatomLog.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'importLog';
-    description: 'Import a new Datom log from pasted EDN lines (max 2M chars) into local storage under key itonami.explorer.v1.';
-    displayName: 'Import Log';
+    apiName: 'importDatomLog';
+    description: 'Import a new Datom log from pasted EDN text (one transaction per line, max 2 million characters).';
+    displayName: 'Import Datom Log';
     modifiedEntities: {
       DatomLog: {
         created: true;
         modified: false;
       };
     };
-    parameters: importLog.ParamsDefinition;
-    rid: 'ri.action.import-log';
+    parameters: importDatomLog.ParamsDefinition;
+    rid: 'ri.action.import-datom-log';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'import-log';
+    unsanitizedApiName: 'import-datom-log';
 
-    signatures: importLog.Signatures;
+    signatures: importDatomLog.Signatures;
   };
-  apiName: 'importLog';
+  apiName: 'importDatomLog';
   type: 'action';
-  unsanitizedApiName: 'import-log';
+  unsanitizedApiName: 'import-datom-log';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const importLog: importLog = {
-  apiName: 'importLog',
+export const importDatomLog: importDatomLog = {
+  apiName: 'importDatomLog',
   type: 'action',
-  unsanitizedApiName: 'import-log',
+  unsanitizedApiName: 'import-datom-log',
   osdkMetadata: $osdkMetadata,
 };

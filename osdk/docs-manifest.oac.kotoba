@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-explorer
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamiexplorer.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-explorer")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 4610)
+    (:md/sha256 "ac5b55e65ffd8e42c79da3f799cfcf27b534ea16071a3faa9716119c9ad970a2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5400)
+    (:md/sha256 "e71d7038d8ce5af2f6775c9c4df71ffbf50f14aa6b0d2c3119af49a1e19c61a1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "actor-registry/README.md")
+    (:md/role :readme)
+    (:md/bytes 5574)
+    (:md/sha256 "9285d8699979cf34d3eadc4d0d24e8eef1f286642a58b74c935537ff1675db91"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "visual-test/README.md")
+    (:md/role :readme)
+    (:md/bytes 2927)
+    (:md/sha256 "8e126744107fd572e94db45df755eff166475177cd99d2ab0ea270dd6956dbe5"))
+
+)

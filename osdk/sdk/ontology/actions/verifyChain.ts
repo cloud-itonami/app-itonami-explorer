@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyChain {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    checkedCount: {
+      displayName: 'CheckedCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,29 +47,35 @@ export namespace verifyChain {
       nullable: false;
       type: 'string';
     };
-    failedCount: {
-      displayName: 'FailedCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    firstFailureIndex: {
-      displayName: 'FirstFailureIndex';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    logEntityId: {
-      displayName: 'LogEntityId';
+    isChainValid: {
+      displayName: 'IsChainValid';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tamperedFromIndex: {
+      displayName: 'TamperedFromIndex';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +89,21 @@ export namespace verifyChain {
       nullable: false;
       type: 'string';
     };
-    verifiedCount: {
-      displayName: 'VerifiedCount';
+    verifiedAt: {
+      displayName: 'VerifiedAt';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
   };
 
   /**
-   * Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward.
+   * Recompute all CIDs in a Datom log and verify chain integrity from genesis to head.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkedCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +113,27 @@ export namespace verifyChain {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly failedCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly firstFailureIndex?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly logEntityId: ActionParam.PrimitiveType<'string'>;
+    readonly isChainValid: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tamperedFromIndex: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verifiedCount: ActionParam.PrimitiveType<'integer'>;
+    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward.
+     * Recompute all CIDs in a Datom log and verify chain integrity from genesis to head.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyChain.Params,
@@ -132,29 +148,31 @@ export namespace verifyChain {
 }
 
 /**
- * Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward.
+ * Recompute all CIDs in a Datom log and verify chain integrity from genesis to head.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [checkedCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} failedCount
- * @param {ActionParam.PrimitiveType<"integer">} [firstFailureIndex]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} logEntityId
+ * @param {ActionParam.PrimitiveType<"boolean">} isChainValid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} tamperedFromIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} verifiedCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface verifyChain extends ActionDefinition<verifyChain.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyChain';
-    description: 'Recompute all CIDs from datoms and previous CIDs, detecting any tampering from the first mismatch onward.';
+    description: 'Recompute all CIDs in a Datom log and verify chain integrity from genesis to head.';
     displayName: 'Verify Chain';
     modifiedEntities: {
       ChainVerification: {

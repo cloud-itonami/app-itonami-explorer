@@ -1,4 +1,4 @@
-export { browseEntity, importLog, listLogs, queryByAttribute, verifyChain } from './ontology/actions.js';
+export { browseEntity, importDatomLog, listLogs, queryByAttribute, verifyChain } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
@@ -11,6 +11,8 @@ export {
   DatomLog,
   DatomTransaction,
   ExplorerEntity,
+  RepositoryAnchor,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
